@@ -1,0 +1,2 @@
+    ScriptAlias /LPRng/cgi-bin /var/www/html/LPRng/cgi-bin
+    ScriptAlias /LPRng/admin/cgi-bin /var/www/html/LPRng/admin/cgi-bin
