@@ -4,7 +4,7 @@
 
 %define name smeserver-print-monitor
 %define version 0.0.7
-%define release 9
+%define release 10
 Summary: SME Server print monitor
 Name: %{name}
 Version: %{version}
@@ -14,14 +14,17 @@ Group: Apache/php/caching
 Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/e-smith-buildroot
-BuildRequires:  e-smith-devtools
+BuildRequires: smeserver-devtools
 BuildArchitectures: noarch
 Requires: smeserver-release >= 10
-Requires: e-smith-apache >= 2.6.0-19
+Requires: smeserver-apache >= 2.6.0-19
 Obsoletes: smeserver-lprng-monitor
 AutoReqProv: no
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.0.7-10.sme
+- Fix e-smith references in smeserver-print-monitor [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 0.0.7-9.sme
 - Roll up patches and move to git repo [SME: 12338]
 
