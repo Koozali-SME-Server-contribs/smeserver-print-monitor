@@ -4,7 +4,7 @@
 
 %define name smeserver-print-monitor
 %define version 0.0.7
-%define release 10
+%define release 11
 Summary: SME Server print monitor
 Name: %{name}
 Version: %{version}
@@ -16,12 +16,18 @@ Source: %{name}-%{version}.tar.xz
 BuildRoot: /var/tmp/e-smith-buildroot
 BuildRequires: smeserver-devtools
 BuildArchitectures: noarch
-Requires: smeserver-release >= 10
-Requires: smeserver-apache >= 2.6.0-19
+Requires: smeserver-release >= 11
+Requires: smeserver-apache >= 11
 Obsoletes: smeserver-lprng-monitor
 AutoReqProv: no
 
 %changelog
+* Sun Jun 07 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.0.7-11.sme
+- add SM2 panel
+- remove SM1 panel
+- change auth mode for tkt
+- fix access, default private [SME: 12126]
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.0.7-10.sme
 - Fix e-smith references in smeserver-print-monitor [SME: 12732]
 

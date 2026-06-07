@@ -1,15 +1,4 @@
 {
- my $externalSSLAccess = '';
- my $validFrom = db_get_prop($confref, "httpd-admin", "ValidFrom") || 'none';
-
- $validFrom =~ s/,/ /g;
- $validFrom =~ s:/255.255.255.255::g;
-
- unless ($validFrom eq 'none')
- {
-  $externalSSLAccess = $validFrom;
- }
-
  use esmith::AccountsDB;
  my $adb = esmith::AccountsDB->open_ro();
  my $lprusers = "";
@@ -28,7 +17,13 @@
    }
  }
 
-$OUT .= <<HERE;
+ my $ManagerTimeout = ${'httpd-admin'}{ManagerTimeout} || "30m";
+ my $Cookie = ${'httpd-admin'}{Cookie} || "disabled";
+ $Cookie = ("$Cookie" eq "enabled")?"    TKTAuthCookieExpires $ManagerTimeout\n": "";
+ my $ManagerTimeoutReset = ${'httpd-admin'}{ManagerTimeoutReset} || "0.66";
+ my $access= (($lprng{access} || 'private' ) eq "public" ) ?  "      Require all granted": "      Require ip $localAccess $externalSSLAccess";
+
+ $OUT .= <<HERE;
 #------------------------------------------------------------
 # LPRng - smeserver-print-monitor contrib
 #------------------------------------------------------------
@@ -38,18 +33,32 @@ Alias       /LPRng /var/www/html/LPRng
     Options +Indexes
     AuthName "SME Server Manager"
     AuthType Basic
-    AuthBasicProvider external
-    AuthExternal pwauth
-    Require user admin $lprusers
+    TKTAuthLoginURL /server-common/cgi-bin/login
+    TKTAuthUnauthURL /server-common/cgi-bin/logout
+    TKTAuthIgnoreIP on
+    TKTAuthTimeout $ManagerTimeout
+    $Cookie
+    TKTAuthTimeoutRefresh $ManagerTimeoutReset
+    <RequireAll>
+      Require user admin $lprusers
+      $access
+    </RequireAll>
 </Directory>
 <Directory /var/www/html/LPRng/admin>
     AllowOverride None
     Options +Indexes
     AuthName "SME Server Manager"
     AuthType Basic
-    AuthBasicProvider external
-    AuthExternal pwauth
-    Require user admin $lprusers
+    TKTAuthLoginURL /server-common/cgi-bin/login 
+    TKTAuthUnauthURL /server-common/cgi-bin/logout
+    TKTAuthIgnoreIP on
+    TKTAuthTimeout $ManagerTimeout
+    $Cookie
+    TKTAuthTimeoutRefresh $ManagerTimeoutReset
+    <RequireAll>
+      Require user admin $lprusers
+      $access
+    </RequireAll>
 </Directory>
 <Directory /var/www/html/LPRng/cgi-bin>
     Options ExecCGI
